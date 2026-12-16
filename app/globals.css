@@ -856,3 +856,153 @@ html:is([lang=es],[lang=zh-Hant]) #SITE_HEADER wix-dropdown-menu nav>ul>li p{whi
 .km-form-status { margin:16px 0 0; padding:12px 14px; border-radius:8px; font:15px/1.5 var(--font-body, sans-serif); background:#eef4fa; color:var(--primary); }
 .km-form-status[data-state="sent"] { background:#e8f5ec; color:#1e6b3a; }
 .km-form-status[data-state="error"] { background:#fdecea; color:#a3261b; }
+
+/* ===== Site-wide type system (Dec 2026) =====
+   Every paragraph and heading in the exported Wix text blocks gets a role (lib/responsive.js → data-km-type), and the
+   rules below give each role one size, line height, colour and spacing on every page, whatever the old Wix styles
+   said.   title: page title · section: section heading · card: card title / staff name · subhead: small heading in a
+   section · lead: intro paragraph · body · small: small print · eyebrow: all-caps label · display: big numbers.
+   Text on dark photos (data-km-light) keeps its white colour. */
+.km-responsive main {
+  --km-body: 16px; --km-body-lh: 1.6;
+  --km-lead: 18px; --km-lead-lh: 1.6;
+  --km-small: 14px;
+  --km-subhead: 22px;
+  --km-card: 20px;
+  --km-section: 40px;
+  --km-title: 44px;
+  --km-gap: 16px;
+}
+@media (min-width:751px) and (max-width:1000px) { .km-responsive main { --km-section: 34px; } }
+@media (max-width:750px) { .km-responsive main { --km-lead: 17px; --km-subhead: 20px; --km-section: 28px; --km-title: 32px; } }
+
+/* Empty Wix paragraphs were used as line breaks, so paragraph spacing varied (0-27px). Drop them and space running
+   text evenly instead. */
+.km-responsive main [data-km-type="spacer"]:not(#km-a):not(#km-b) { display:none!important; }
+.km-responsive main [data-km-type][data-km-gap]:not(#km-a):not(#km-b) { margin-top:var(--km-gap)!important; }
+.km-responsive main [data-km-type="list"]:not(#km-a):not(#km-b) { margin-bottom:0!important; }
+.km-responsive main [data-km-type="list"] li + li:not(#km-a):not(#km-b) { margin-top:8px!important; }
+
+/* Body copy, intros, small print */
+.km-responsive main :is([data-km-type="body"],[data-km-type="list"]):not(#km-a):not(#km-b),
+.km-responsive main :is([data-km-type="body"],[data-km-type="list"]) :is(span,li,a,b,strong,em,i,u):not(#km-a):not(#km-b) {
+  font-family:var(--font-body)!important; font-size:var(--km-body)!important; line-height:var(--km-body-lh)!important; letter-spacing:0!important;
+}
+.km-responsive main [data-km-type="lead"]:not(#km-a):not(#km-b),
+.km-responsive main [data-km-type="lead"] :is(span,a,b,strong,em,i,u):not(#km-a):not(#km-b) {
+  font-family:var(--font-body)!important; font-size:var(--km-lead)!important; line-height:var(--km-lead-lh)!important; font-weight:400!important; letter-spacing:0!important;
+}
+.km-responsive main [data-km-type="small"]:not(#km-a):not(#km-b),
+.km-responsive main [data-km-type="small"] :is(span,a,b,strong,em,i,u):not(#km-a):not(#km-b) {
+  font-family:var(--font-body)!important; font-size:var(--km-small)!important; line-height:1.5!important; letter-spacing:0!important;
+}
+.km-responsive main [data-km-type="eyebrow"]:not(#km-a):not(#km-b),
+.km-responsive main [data-km-type="eyebrow"] span:not(#km-a):not(#km-b) {
+  font-family:var(--font-body)!important; font-size:var(--km-small)!important; line-height:1.5!important; font-weight:700!important; letter-spacing:.12em!important; color:var(--primary)!important;
+}
+
+/* Small headings inside a section ("Step 1: Inquire and Apply", "During Pregnancy", "Health & Wellness"...):
+   were Arial or Comfortaa, 18-22px, regular or bold, blue or black. */
+.km-responsive main [data-km-type="subhead"]:not(#km-a):not(#km-b),
+.km-responsive main [data-km-type="subhead"] :is(span,a,b,strong):not(#km-a):not(#km-b) {
+  font-family:var(--font-heading)!important; font-size:var(--km-subhead)!important; line-height:1.35!important; font-weight:700!important; letter-spacing:0!important; color:var(--primary)!important;
+}
+.km-responsive main [data-km-type="subhead"]:not(:first-child):not([data-km-type] + [data-km-type="subhead"]):not(#km-a):not(#km-b),
+.km-responsive main [data-km-type]:not([data-km-type="spacer"]) ~ [data-km-type="subhead"]:not(#km-a):not(#km-b) { margin-top:24px!important; }
+.km-responsive main [data-km-type="subhead"] + [data-km-type="subhead"]:not(#km-a):not(#km-b) { margin-top:0!important; }
+.km-responsive main [data-km-type="subhead"] ~ :is([data-km-type="body"],[data-km-type="list"],[data-km-type="small"]):not([data-km-gap]):not(#km-a):not(#km-b) { margin-top:0!important; }
+.km-responsive main [data-km-type="subhead"] + :is([data-km-type="body"],[data-km-type="list"]):not(#km-a):not(#km-b) { margin-top:6px!important; }
+
+/* Age range on the second line of a section heading ("Prenatal–Age 3"). */
+.km-responsive main [data-km-type="section"] [data-km-inline="subhead"]:not(#km-a):not(#km-b):not(#km-c) { font-size:var(--km-subhead)!important; line-height:1.6!important; font-weight:700!important; color:var(--primary)!important; }
+
+/* Card titles and staff names (were 18, 20, 22 or 24px). */
+.km-responsive main [data-km-type="card"]:not(#km-a):not(#km-b),
+.km-responsive main [data-km-type="card"] :is(span,a,b,strong):not(#km-a):not(#km-b) {
+  font-family:var(--font-heading)!important; font-size:var(--km-card)!important; line-height:1.35!important; font-weight:400!important; letter-spacing:0!important;
+}
+
+/* Section headings (were 28-56px, regular or bold, black, navy, teal or blue). */
+.km-responsive main [data-km-type="section"]:not(#km-a):not(#km-b),
+.km-responsive main [data-km-type="section"] :is(span,a,b,strong):not(#km-a):not(#km-b) {
+  font-family:var(--font-heading)!important; font-size:var(--km-section)!important; line-height:1.25!important; font-weight:400!important; letter-spacing:0!important;
+}
+
+/* Page titles without a photo (Donate, News, Partner With Us, Privacy, Terms and the nine center pages). */
+.km-responsive:is([data-page="donate"],[data-page="partner-with-us"],[data-page="privacy-policy"],[data-page="terms-of-use"],[data-page="blog"]) main h1:not(#km-a):not(#km-b),
+.km-responsive:is([data-page="donate"],[data-page="partner-with-us"],[data-page="privacy-policy"],[data-page="terms-of-use"],[data-page="blog"]) main h1 span:not(#km-a):not(#km-b),
+.km-responsive main :is(#comp-mu1f4cky5,#comp-mu1fqthn1,#comp-mtxl673k,#comp-mtm04795,#comp-mu1g6mlt4,#comp-mu1if25m,#comp-mu33r06l,#comp-mu342y4w5,#comp-mu32d3d62) :is(h1,h2,h3,span):not(#km-a):not(#km-b) {
+  font-family:var(--font-heading)!important; font-size:var(--km-title)!important; line-height:1.2!important; font-weight:400!important; color:var(--primary)!important;
+}
+
+/* One text colour: deep navy (brand body colour) for headings and copy; blue for small headings, labels and links. */
+.km-responsive main [data-km-type]:is([data-km-type="body"],[data-km-type="list"],[data-km-type="lead"],[data-km-type="small"],[data-km-type="card"],[data-km-type="section"]):not([data-km-light]):not(#km-a):not(#km-b),
+.km-responsive main [data-km-type]:is([data-km-type="body"],[data-km-type="list"],[data-km-type="lead"],[data-km-type="small"],[data-km-type="card"],[data-km-type="section"]):not([data-km-light]) :is(span,li,b,strong,em,i,u):not(#km-a):not(#km-b) {
+  color:var(--foreground)!important;
+}
+.km-responsive main [data-km-type]:not([data-km-light]) a:not([class*="StylableButton"]):not(#km-a):not(#km-b),
+.km-responsive main [data-km-type]:not([data-km-light]) a:not([class*="StylableButton"]) span:not(#km-a):not(#km-b) { color:var(--primary)!important; }
+/* Home hero (white text over the video). */
+.km-responsive[data-page="home"] main :is(#comp-mud45vef,#comp-mud45vei) [data-km-type]:not(#km-a):not(#km-b),
+.km-responsive[data-page="home"] main :is(#comp-mud45vef,#comp-mud45vei) [data-km-type] span:not(#km-a):not(#km-b) { color:#fff!important; }
+
+/* Components outside the Wix text blocks */
+.km-responsive .km-people-directory:not(#km-a) { font:var(--km-body)/var(--km-body-lh) var(--font-body); }
+.km-responsive .km-people-heading:not(#km-a) { font:400 var(--km-section)/1.25 var(--font-heading); color:var(--foreground); }
+.km-responsive .km-people-grid h3:not(#km-a) { font:400 var(--km-card)/1.35 var(--font-heading); color:var(--foreground); }
+.km-responsive .km-people-grid p:not(#km-a) { font-size:var(--km-small); line-height:1.5; }
+.km-responsive .km-people-leader h2:not(#km-a) { font:400 var(--km-subhead)/1.35 var(--font-heading); color:var(--primary); }
+.km-responsive .km-news-list > p:not(#km-a) { font:var(--km-body)/var(--km-body-lh) var(--font-body); color:var(--foreground); text-align:center; }
+
+/* Lists whose items wrap their text in a <p> (Our Mission, Preschool). */
+.km-responsive main [data-km-type="list"] li > p:not(#km-a):not(#km-b),
+.km-responsive main [data-km-type="list"] li > p span:not(#km-a):not(#km-b) { font-family:var(--font-body)!important; font-size:var(--km-body)!important; line-height:var(--km-body-lh)!important; color:var(--foreground)!important; }
+/* Linked card titles and headings stay the heading colour (they read as titles, not inline links). */
+.km-responsive main :is([data-km-type="card"],[data-km-type="section"]):not([data-km-light]) a:not([class*="StylableButton"]):not(#km-a):not(#km-b),
+.km-responsive main :is([data-km-type="card"],[data-km-type="section"]):not([data-km-light]) a:not([class*="StylableButton"]) span:not(#km-a):not(#km-b) { color:var(--foreground)!important; }
+/* Headings break into even lines instead of leaving one word on the last line. */
+.km-responsive main :is([data-km-type="section"],[data-km-type="card"],[data-km-type="subhead"],[data-km-type="title"]):not(#km-a) { text-wrap:balance; }
+.km-responsive :is(.km-centers,.km-instagram-feed,.km-people-directory) h2:not(#km-a) { text-wrap:balance; }
+/* Home: hero intro line (body text in Arial, like every other intro), centers and Instagram headings. */
+.km-responsive .km-hero-overlay p:not(#km-a) { font:400 var(--km-lead)/var(--km-lead-lh) var(--font-body); }
+.km-responsive .km-centers h2:not(#km-a) { font:400 var(--km-section)/1.25 var(--font-heading); color:var(--foreground); }
+.km-responsive .km-centers__intro:not(#km-a) { font:400 var(--km-lead)/var(--km-lead-lh) var(--font-body); color:var(--foreground); }
+.km-responsive .km-instagram-feed h2:not(#km-a) { font:400 var(--km-section)/1.25 var(--font-heading); }
+@media (max-width:750px) {
+  .km-responsive .km-hero-overlay p:not(#km-a), .km-responsive .km-centers__intro:not(#km-a) { font-size:17px; }
+  .km-responsive :is(.km-centers,.km-instagram-feed) h2:not(#km-a) { font-size:28px; }
+}
+/* Donate intro and the legal pages (Privacy, Terms, Partner With Us): same body copy and small headings. */
+.km-responsive .km-donate-top__inner p:not(#km-a) { font-size:var(--km-body); line-height:var(--km-body-lh); color:var(--foreground); }
+.km-legal-article:not(#km-a) { font-size:16px; line-height:1.6; }
+.km-legal-article h2:not(#km-a) { margin:2em 0 .4em; font:700 22px/1.35 var(--font-heading); color:var(--primary); }
+.km-legal-article h1:not(#km-a) { font:400 44px/1.2 var(--font-heading); }
+@media (max-width:750px) { .km-legal-article:not(#km-a) { font-size:16px; } .km-legal-article h2:not(#km-a) { font-size:20px; } .km-legal-article h1:not(#km-a) { font-size:32px; } }
+/* Our People: job titles in the body colour; the leader's name is the page title. */
+.km-responsive .km-people-grid p:not(#km-a) { color:var(--foreground); }
+.km-responsive .km-people-leader h1:not(#km-a) { font:400 var(--km-title)/1.2 var(--font-heading); color:var(--primary); }
+
+/* Our Story timeline and stats: body colour. */
+.km-responsive .km-timeline:not(#km-a) :is(h3,p,span,strong,time) { color:var(--foreground); }
+.km-responsive main [data-km-type="display"]:not([data-km-light]):not(#km-a):not(#km-b),
+.km-responsive main [data-km-type="display"]:not([data-km-light]) span:not([class*="color_"]):not(#km-a):not(#km-b) { color:var(--foreground)!important; }
+
+/* Layout fixes */
+/* Inner pages with a photo title: Wix left 140px of empty space between the menu and the photo (room for its old
+   see-through header). The photo now starts right under the menu, as on the home page. */
+@media (min-width:1001px) {
+  .km-responsive main section.wixui-column-strip:has(h1) section.wixui-column-strip:has(h1):not(#km-a):not(#km-b) { margin-top:0!important; }
+}
+/* Our Mission: the photo title already says "Our Mission", so the same heading isn't repeated above the paragraph. */
+.km-responsive[data-page="our-mission"] #comp-mthvfc9j9:not(#km-a) { display:none!important; }
+/* Center pages, phones: the long intro paragraph reads left-aligned rather than centred. */
+@media (max-width:750px) {
+  .km-responsive[data-page$="-center"] main [data-km-type="lead"]:not(#km-a):not(#km-b) { text-align:left!important; }
+}
+/* Home "Potential Has No Limits" bubbles, above 1000px: titles start on the same line (a two-line title no longer
+   pushes its neighbours out of line), and text keeps clear of where the bubbles overlap. */
+@media (min-width:1200px) {
+  .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4):not(#km-a) { align-items:flex-start!important; }
+  .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4) > .wixui-box + div:not(#km-a) { padding:72px 32px 48px!important; box-sizing:border-box!important; }
+  .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4) [data-km-type="card"]:not(#km-a):not(#km-b) { min-height:2.7em; display:flex; align-items:flex-end; justify-content:center; }
+}
