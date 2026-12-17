@@ -984,8 +984,8 @@ html:is([lang=es],[lang=zh-Hant]) #SITE_HEADER wix-dropdown-menu nav>ul>li p{whi
 
 /* Our Story timeline and stats: body colour. */
 .km-responsive .km-timeline:not(#km-a) :is(h3,p,span,strong,time) { color:var(--foreground); }
-.km-responsive main [data-km-type="display"]:not([data-km-light]):not(#km-a):not(#km-b),
-.km-responsive main [data-km-type="display"]:not([data-km-light]) span:not([class*="color_"]):not(#km-a):not(#km-b) { color:var(--foreground)!important; }
+.km-responsive[data-page="our-story"] main [data-km-type="display"]:not([data-km-light]):not(#km-a):not(#km-b),
+.km-responsive[data-page="our-story"] main [data-km-type="display"]:not([data-km-light]) span:not(#km-a):not(#km-b) { color:var(--foreground)!important; }
 
 /* Layout fixes */
 /* Inner pages with a photo title: Wix left 140px of empty space between the menu and the photo (room for its old
