@@ -9,7 +9,7 @@ for (const route of routes) {
   assert(!/<script\b/i.test(page.html), `Source runtime in ${route.key}`);
   assert(!page.html.includes('src="https://static.wixstatic.com'), `Remote photo in ${route.key}`);
   assert(!page.html.includes('href="#/'), `Hash navigation in ${route.key}`);
-  for (const match of page.html.matchAll(/__BASE__\/(media|fonts)\/([^"\s<;&]+)/g)) {
+  for (const match of page.html.matchAll(/__BASE__\/(media)\/([^"\s<;&]+)/g)) {
     assert(fs.existsSync(`public/${match[1]}/${match[2]}`), `Missing asset: ${match[0]}`);
   }
 }

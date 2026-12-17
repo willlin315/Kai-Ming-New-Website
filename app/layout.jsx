@@ -1,5 +1,5 @@
 import { Comfortaa, Noto_Sans_TC } from 'next/font/google';
-import { getFonts, basePath } from '../lib/content';
+import { basePath } from '../lib/content';
 import { tokensCss } from '../lib/brand';
 import './globals.css';
 
@@ -25,7 +25,6 @@ export default function RootLayout({ children }) {
   return <html lang="en" className={`${comfortaa.variable} ${notoTc.variable}`}>
     <head>
       <style dangerouslySetInnerHTML={{ __html: tokensCss() }} />
-      <style dangerouslySetInnerHTML={{ __html: getFonts() }} />
     </head>
     <body>{children}</body>
   </html>;
