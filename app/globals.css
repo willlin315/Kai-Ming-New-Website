@@ -527,9 +527,10 @@ html:is([lang=es],[lang=zh-Hant]) #SITE_HEADER wix-dropdown-menu nav>ul>li p{whi
   /* Tighter lines inside the bubbles so the text block (and so the blob around it) stays compact. */
   .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4) .wixui-rich-text :is(p,li,span):not(#km-id-boost) { line-height:1.45!important; }
   .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4) .wixui-rich-text + .wixui-rich-text:not(#km-id-boost) { margin-top:12px!important; }
-  /* Each blob reaches ~60px past its text, so space the bubbles to keep a small overlap and clear the intro above. */
+  /* Each blob reaches ~60px past its text, so space the bubbles to keep a small overlap (with no text in it, also in
+     Chinese) and clear the intro above. */
   .km-responsive[data-page="home"] #comp-mupzxrxa2:not(#km-id-boost) { margin-top:88px!important; }
-  .km-responsive[data-page="home"] :is(#comp-mupzxrxa3,#comp-mupzxrxa4):not(#km-id-boost) { margin-top:96px!important; }
+  .km-responsive[data-page="home"] :is(#comp-mupzxrxa3,#comp-mupzxrxa4):not(#km-id-boost) { margin-top:110px!important; }
   .km-responsive[data-page="home"] [data-mesh-id="comp-mufv1oqq1inlineContent-gridContainer"]:not(#km-id-boost) { padding-bottom:96px!important; }
 }
 /* Home bubbles, tablets and phones: pull each lower row up so its bubble overlaps the one above a little
@@ -999,10 +1000,23 @@ html:is([lang=es],[lang=zh-Hant]) #SITE_HEADER wix-dropdown-menu nav>ul>li p{whi
 @media (max-width:750px) {
   .km-responsive[data-page$="-center"] main [data-km-type="lead"]:not(#km-a):not(#km-b) { text-align:left!important; }
 }
-/* Home "Potential Has No Limits" bubbles, above 1000px: titles start on the same line (a two-line title no longer
-   pushes its neighbours out of line), and text keeps clear of where the bubbles overlap. */
-@media (min-width:1200px) {
-  .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4):not(#km-a) { align-items:flex-start!important; }
-  .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4) > .wixui-box + div:not(#km-a) { padding:72px 32px 48px!important; box-sizing:border-box!important; }
+/* Home "Potential Has No Limits" bubbles, 768px and up: the bubbles still overlap, but no text sits where two
+   bubbles overlap. Every bubble is the same fixed size (540px, no longer growing with its text), the text column is
+   260px wide and starts at the same height in each bubble (titles get two lines' room), and the bubbles are spaced
+   so the overlaps fall between the text columns. 1340px and up: three in a row. 768-1339px: two on top and the third
+   centred below, pulled up 20px into the first two. Checked line by line against the bubble shapes, with 10px to
+   spare, at 768-1920px in English, Chinese and Spanish. */
+@media (min-width:768px) {
+  .km-responsive[data-page="home"] [data-mesh-id="comp-mufv1oqq1inlineContent-gridContainer"]:not(#km-a):not(#km-b) { grid-template-columns:repeat(2,minmax(0,300px))!important; column-gap:120px!important; }
+  .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4):not(#km-a):not(#km-b) { --km-blob:540px; min-width:0!important; min-height:var(--km-blob)!important; align-items:flex-start!important; margin-top:40px!important; }
+  .km-responsive[data-page="home"] #comp-mupzxrxa4:not(#km-a):not(#km-b):not(#km-c) { grid-column:1 / -1!important; justify-self:center!important; width:300px!important; margin-top:-20px!important; }
+  .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4) > .wixui-box:not(#km-a):not(#km-b) { height:var(--km-blob)!important; }
+  .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4) > .wixui-box + div:not(#km-a):not(#km-b) { padding:72px 0 0!important; }
+  .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4) [data-testid="mesh-container-content"]:not(#km-a):not(#km-b) { width:260px!important; max-width:100%!important; min-width:0!important; margin-inline:auto!important; }
+  .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4) :is([data-testid="mesh-container-content"] > *, .wixui-rich-text):not(#km-a):not(#km-b) { min-width:0!important; }
   .km-responsive[data-page="home"] :is(#comp-mupzxrxa2,#comp-mupzxrxa3,#comp-mupzxrxa4) [data-km-type="card"]:not(#km-a):not(#km-b) { min-height:2.7em; display:flex; align-items:flex-end; justify-content:center; }
+}
+@media (min-width:1340px) {
+  .km-responsive[data-page="home"] [data-mesh-id="comp-mufv1oqq1inlineContent-gridContainer"]:not(#km-a):not(#km-b) { grid-template-columns:repeat(3,minmax(0,300px))!important; }
+  .km-responsive[data-page="home"] #comp-mupzxrxa4:not(#km-a):not(#km-b):not(#km-c) { grid-column:auto!important; margin-top:40px!important; }
 }
